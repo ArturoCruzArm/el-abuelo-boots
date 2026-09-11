@@ -121,3 +121,60 @@ visorPedir.target = '_blank';
 visorPedir.rel = 'noopener';
 conectarEnlaces(document);
 mostrar(0);
+
+// Música. El navegador solo deja sonar el audio después de un clic, por eso la
+// bienvenida se muestra siempre y startMusic() se llama dentro del mismo clic.
+const cancion = document.getElementById('cancion');
+const btnMusica = document.getElementById('musica');
+let fallbackArmado = false;
+
+function estadoMusica(sonando) {
+  btnMusica.classList.toggle('sonando', sonando);
+  btnMusica.setAttribute('aria-pressed', String(sonando));
+  btnMusica.setAttribute('aria-label', sonando ? 'Pausar música' : 'Reproducir música');
+}
+
+// Safari/iOS a veces rechaza el primer play(): se reintenta en el siguiente toque
+function armarFallback() {
+  if (fallbackArmado) return;
+  fallbackArmado = true;
+  const reintentar = () => {
+    fallbackArmado = false;
+    if (cancion.paused) cancion.play().catch(() => {});
+  };
+  document.addEventListener('pointerdown', reintentar, { once: true });
+  document.addEventListener('touchend', reintentar, { once: true });
+}
+
+function startMusic() {
+  const p = cancion.play();
+  if (p && p.catch) p.catch(() => { estadoMusica(false); armarFallback(); });
+}
+
+cancion.volume = 0.8;
+cancion.addEventListener('play', () => estadoMusica(true));
+cancion.addEventListener('pause', () => estadoMusica(false));
+btnMusica.addEventListener('click', () => { if (cancion.paused) startMusic(); else cancion.pause(); });
+estadoMusica(false);
+
+// Si el cliente cambia de pestaña se pausa, y vuelve a sonar al regresar
+let pausadaPorPestana = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !cancion.paused) { pausadaPorPestana = true; cancion.pause(); }
+  else if (!document.hidden && pausadaPorPestana) { pausadaPorPestana = false; startMusic(); }
+});
+
+const bienvenida = document.getElementById('bienvenida');
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.style.overflow = 'hidden';
+
+function entrar(conMusica) {
+  if (conMusica) startMusic(); // en el mismo gesto, sin esperar nada
+  bienvenida.classList.add('cerrando');
+  document.body.style.overflow = '';
+  setTimeout(() => { bienvenida.hidden = true; }, sinMovimiento ? 0 : 350);
+}
+document.getElementById('entrar').addEventListener('click', () => entrar(true));
+document.getElementById('entrarSin').addEventListener('click', () => entrar(false));
+bienvenida.addEventListener('keydown', e => { if (e.key === 'Escape') entrar(false); });
+document.getElementById('entrar').focus();

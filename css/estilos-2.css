@@ -188,6 +188,35 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 .flotante svg { width: 32px; height: 32px; }
 @media (min-width: 880px) { .flotante { display: none; } }
 
+/* Bienvenida: pantalla para el clic que desbloquea la canción */
+.bienvenida {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-content: center; justify-items: center; gap: 20px;
+  padding: 24px 16px; overflow-y: auto;
+  background: var(--pared); color: var(--piel); text-align: center;
+  transition: opacity .35s ease;
+}
+.bienvenida img { width: min(64vw, 300px); border-radius: 4px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); }
+.bienvenida h2 { font-size: clamp(1.5rem, 3vw + .9rem, 2.4rem); max-width: 16ch; }
+.bienvenida.cerrando { opacity: 0; pointer-events: none; }
+.bienvenida-sin {
+  padding: .5em; background: none; border: 0; cursor: pointer;
+  color: var(--cuero); font: 600 .95rem var(--texto); text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) { .bienvenida { transition: none; } }
+
+/* Botón de música: visible desde que carga la página */
+.musica {
+  position: fixed; left: 16px; bottom: 16px; z-index: 30;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--suela); color: var(--hilo); border: 2px solid var(--hilo);
+  box-shadow: 0 8px 20px -6px rgba(0,0,0,.45);
+}
+.musica svg { width: 24px; height: 24px; }
+.musica .on, .musica.sonando .off { display: none; }
+.musica.sonando .on { display: block; }
+
 /* Visor de fotos */
 .visor { border: 0; padding: 0; background: var(--suela); color: var(--piel); border-radius: 6px; width: min(92vw, 640px); max-height: 92vh; }
 .visor::backdrop { background: rgba(20,10,6,.82); }
