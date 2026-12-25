@@ -6,6 +6,28 @@ const CONFIG = {
   tiktok: 'https://www.tiktok.com/@elabueloboots985',
 };
 
+// La página en inglés vive en /en/ y usa este mismo archivo
+const EN = document.documentElement.lang === 'en';
+const RAIZ = EN ? '../' : '';
+
+// En inglés, los mensajes llevan una nota en español para quien contesta en el taller
+const PIELES_EN = {
+  piton: { nombre: 'Python',
+    texto: 'Large, bold scales. We make it in natural, brown, black, honey, red and more colors, in genuine exotic or embossed leather.' },
+  cocodrilo: { nombre: 'Crocodile',
+    texto: 'Belly, tail or pieced. In bone, honey, brown, black, green and white.' },
+  avestruz: { nombre: 'Ostrich',
+    texto: 'With its signature quill bumps, or ostrich leg. In bone, gray, brown, black and yellow.' },
+  pirarucu: { nombre: 'Pirarucu (arapaima)',
+    texto: 'Fish leather with large scales. Brown, black, honey, or white with black. Made to order.' },
+  mantarraya: { nombre: 'Stingray',
+    texto: 'Pearled and very tough. Smooth, or Versace style with the diamond on the front.' },
+  'pelo-de-vaca': { nombre: 'Hair-on cowhide',
+    texto: 'No two pairs look the same because every hide is different. A favorite for women, men and kids.' },
+  clasicas: { nombre: 'Crazy horse and woven',
+    texto: 'Crazy horse leather, woven petatillo, bull shoulder and hand-tooled leather. For every day and for work.' },
+};
+
 const PIELES = [
   { id: 'piton', nombre: 'Pitón', fotos: 8,
     texto: 'Escama grande y marcada. La trabajamos en natural, café, negro, miel, rojo y más colores, en exótico original o grabado.' },
@@ -22,6 +44,23 @@ const PIELES = [
   { id: 'clasicas', nombre: 'Crazy y petatillo', fotos: 8,
     texto: 'Piel crazy, petatillo, cuello de toro y cincelado. Para el diario y para el trabajo.' },
 ];
+
+const T = EN ? {
+  boton: n => `Get ${n.toLowerCase()} boots`,
+  pedir: p => `Hi, I'm interested in ${p.nombre.toLowerCase()} boots. Can you send me prices and styles?\n(Página en inglés: botas de ${p.es.toLowerCase()})`,
+  modelo: (p, url) => `Hi, I'm interested in this ${p.nombre.toLowerCase()} style: ${url}\n(Página en inglés: botas de ${p.es.toLowerCase()})`,
+  ampliar: (n, i) => `Enlarge ${n.toLowerCase()} boot ${i}`,
+  alt: n => `${n} boot made in our workshop`,
+  pausar: 'Pause music', reproducir: 'Play music',
+} : {
+  boton: n => `Quiero botas de ${n.toLowerCase()}`,
+  pedir: p => `Hola, me interesan unas botas de ${p.nombre.toLowerCase()}. ¿Me pasan precios y modelos?`,
+  modelo: (p, url) => `Hola, me interesa este modelo de ${p.nombre.toLowerCase()}: ${url}`,
+  ampliar: (n, i) => `Ampliar bota de ${n.toLowerCase()} ${i}`,
+  alt: n => `Bota de ${n.toLowerCase()} hecha en el taller`,
+  pausar: 'Pausar música', reproducir: 'Reproducir música',
+};
+PIELES.forEach(p => { p.es = p.nombre; if (EN) Object.assign(p, PIELES_EN[p.id]); });
 
 function waLink(msg) {
   return CONFIG.whatsapp
@@ -45,7 +84,7 @@ function conectarEnlaces(root) {
 const tabs = document.getElementById('tabs');
 const panel = document.getElementById('panel');
 
-function foto(piel, n) { return `img/botas/${piel.id}-${n}.jpg?v=1`; }
+function foto(piel, n) { return `${RAIZ}img/botas/${piel.id}-${n}.jpg?v=1`; }
 
 PIELES.forEach((p, i) => {
   const b = document.createElement('button');
@@ -78,14 +117,14 @@ function mostrar(i) {
   panel.setAttribute('aria-labelledby', 'tab-' + p.id);
   let fotos = '';
   for (let n = 1; n <= p.fotos; n++) {
-    fotos += `<button type="button" data-foto="${foto(p, n)}" data-piel="${p.nombre}" aria-label="Ampliar bota de ${p.nombre.toLowerCase()} ${n}">
-      <img src="${foto(p, n)}" alt="Bota de ${p.nombre.toLowerCase()} hecha en el taller" loading="${n <= 4 ? 'eager' : 'lazy'}" width="720" height="720"></button>`;
+    fotos += `<button type="button" data-foto="${foto(p, n)}" data-piel="${i}" aria-label="${T.ampliar(p.nombre, n)}">
+      <img src="${foto(p, n)}" alt="${T.alt(p.nombre)}" loading="${n <= 4 ? 'eager' : 'lazy'}" width="720" height="720"></button>`;
   }
   panel.innerHTML = `
     <div class="panel-cab">
       <div><h3>${p.nombre}</h3><p>${p.texto}</p></div>
-      <a class="btn" data-wa="Hola, me interesan unas botas de ${p.nombre.toLowerCase()}. ¿Me pasan precios y modelos?">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Quiero botas de ${p.nombre.toLowerCase()}</a>
+      <a class="btn" data-wa="${T.pedir(p)}">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>${T.boton(p.nombre)}</a>
     </div>
     <div class="galeria">${fotos}</div>`;
   conectarEnlaces(panel);
@@ -99,10 +138,11 @@ const visorPedir = document.getElementById('visorPedir');
 panel.addEventListener('click', e => {
   const b = e.target.closest('[data-foto]');
   if (!b) return;
+  const p = PIELES[b.dataset.piel];
   const url = new URL(b.dataset.foto, location.href).href;
   visorImg.src = b.dataset.foto;
-  visorImg.alt = 'Bota de ' + b.dataset.piel.toLowerCase();
-  visorPedir.href = waLink(`Hola, me interesa este modelo de ${b.dataset.piel.toLowerCase()}: ${url}`);
+  visorImg.alt = T.alt(p.nombre);
+  visorPedir.href = waLink(T.modelo(p, url));
   visor.showModal();
 });
 document.getElementById('visorCerrar').addEventListener('click', () => visor.close());
@@ -131,7 +171,7 @@ let fallbackArmado = false;
 function estadoMusica(sonando) {
   btnMusica.classList.toggle('sonando', sonando);
   btnMusica.setAttribute('aria-pressed', String(sonando));
-  btnMusica.setAttribute('aria-label', sonando ? 'Pausar música' : 'Reproducir música');
+  btnMusica.setAttribute('aria-label', sonando ? T.pausar : T.reproducir);
 }
 
 // Safari/iOS a veces rechaza el primer play(): se reintenta en el siguiente toque
