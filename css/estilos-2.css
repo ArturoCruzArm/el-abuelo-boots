@@ -111,8 +111,17 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 @media (min-width: 960px) { .galeria { grid-template-columns: repeat(4, 1fr); } }
 .galeria button { padding: 0; border: 0; background: var(--cuero); cursor: zoom-in; border-radius: 3px; overflow: hidden; }
 .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.galeria img { object-position: center 75%; }
+.galeria.alta img { aspect-ratio: 3 / 4; object-position: center; }
 .panel .btn { background: var(--pared); border-color: var(--pared); color: var(--piel); }
 .panel .btn:hover { background: var(--pared-osc); border-color: var(--pared-osc); }
+
+/* Suelas */
+.suelas { background: var(--piel); }
+.suelas-fotos { display: grid; align-items: start; grid-template-columns: repeat(2, 1fr); gap: 20px 12px; margin-top: 2rem; }
+@media (min-width: 760px) { .suelas-fotos { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.suelas-fotos button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: 700 1.05rem/1.3 var(--texto); text-align: left; cursor: zoom-in; }
+.suelas-fotos img { width: 100%; aspect-ratio: 3 / 5; object-fit: cover; border-radius: 3px; margin-bottom: .7rem; }
 
 /* Hechas a tu gusto */
 .gusto { background: var(--cuero); }
@@ -224,5 +233,5 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 /* Visor de fotos */
 .visor { border: 0; padding: 0; background: var(--suela); color: var(--piel); border-radius: 6px; width: min(92vw, 640px); max-height: 92vh; }
 .visor::backdrop { background: rgba(20,10,6,.82); }
-.visor img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.visor img { width: 100%; max-height: calc(92vh - 140px); object-fit: contain; }
 .visor-pie { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; }

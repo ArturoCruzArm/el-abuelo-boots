@@ -22,6 +22,8 @@ const PIELES_EN = {
     texto: 'Fish leather with large scales. Brown, black, honey, or white with black. Made to order.' },
   mantarraya: { nombre: 'Stingray',
     texto: 'Pearled and very tough. Smooth, or Versace style with the diamond on the front.' },
+  bordadas: { nombre: 'Embroidered', botas: 'embroidered boots', bota: 'Embroidered boot',
+    texto: 'The shaft carries flowers, stitched designs or sparkling details. Tell us the design and colors you want.' },
   'pelo-de-vaca': { nombre: 'Hair-on cowhide',
     texto: 'No two pairs look the same because every hide is different. A favorite for women, men and kids.' },
   clasicas: { nombre: 'Crazy horse and woven',
@@ -29,7 +31,7 @@ const PIELES_EN = {
 };
 
 const PIELES = [
-  { id: 'piton', nombre: 'Pitón', fotos: 8,
+  { id: 'piton', nombre: 'Pitón', fotos: 11,
     texto: 'Escama grande y marcada. La trabajamos en natural, café, negro, miel, rojo y más colores, en exótico original o grabado.' },
   { id: 'cocodrilo', nombre: 'Cocodrilo', fotos: 8,
     texto: 'Panza, cola o apiezado. En hueso, miel, café, negro, verde y blanco.' },
@@ -37,30 +39,47 @@ const PIELES = [
     texto: 'Con su punteado característico, o pata de avestruz. En hueso, gris, café, negro y amarillo.' },
   { id: 'pirarucu', nombre: 'Pirarucú', fotos: 6,
     texto: 'Piel de pescado con escama grande. Café, negro, miel o blanco con negro. Se hace sobre pedido.' },
-  { id: 'mantarraya', nombre: 'Mantarraya', fotos: 3,
+  { id: 'mantarraya', nombre: 'Mantarraya', fotos: 5,
     texto: 'Piel de perla, muy resistente. Lisa o estilo Versace con el diamante al frente.' },
+  // alto: sus fotos son verticales, para que se vea el tubo completo
+  { id: 'bordadas', nombre: 'Bordadas', fotos: 6, alto: true, botas: 'botas bordadas', bota: 'Bota bordada',
+    texto: 'El tubo lleva flores, figuras o aplicaciones brillantes. Dinos qué diseño y qué colores quieres.' },
   { id: 'pelo-de-vaca', nombre: 'Pelo de vaca', fotos: 5,
     texto: 'Ningún par sale igual porque cada piel es distinta. De las más pedidas para dama, caballero y niño.' },
-  { id: 'clasicas', nombre: 'Crazy y petatillo', fotos: 8,
+  { id: 'clasicas', nombre: 'Crazy y petatillo', fotos: 10,
     texto: 'Piel crazy, petatillo, cuello de toro y cincelado. Para el diario y para el trabajo.' },
 ];
 
 const T = EN ? {
-  boton: n => `Get ${n.toLowerCase()} boots`,
-  pedir: p => `Hi, I'm interested in ${p.nombre.toLowerCase()} boots. Can you send me prices and styles?\n(Página en inglés: botas de ${p.es.toLowerCase()})`,
-  modelo: (p, url) => `Hi, I'm interested in this ${p.nombre.toLowerCase()} style: ${url}\n(Página en inglés: botas de ${p.es.toLowerCase()})`,
-  ampliar: (n, i) => `Enlarge ${n.toLowerCase()} boot ${i}`,
-  alt: n => `${n} boot made in our workshop`,
+  boton: p => `Get ${p.botas}`,
+  pedir: p => `Hi, I'm interested in ${p.botas}. Can you send me prices and styles?\n(Página en inglés: ${p.es})`,
+  modelo: (p, url) => `Hi, I'm interested in this style of ${p.botas}: ${url}\n(Página en inglés: ${p.es})`,
+  ampliar: (p, i) => `Enlarge photo ${i} of ${p.botas}`,
+  alt: p => `${p.bota} made in our workshop`,
+  suela: (n, es, url) => `Hi, I'd like this sole on my boots (${n}): ${url}\n(Página en inglés: suela ${es})`,
+  pedirModelo: 'Order this style', pedirSuela: 'Ask for this sole',
   pausar: 'Pause music', reproducir: 'Play music',
 } : {
-  boton: n => `Quiero botas de ${n.toLowerCase()}`,
-  pedir: p => `Hola, me interesan unas botas de ${p.nombre.toLowerCase()}. ¿Me pasan precios y modelos?`,
-  modelo: (p, url) => `Hola, me interesa este modelo de ${p.nombre.toLowerCase()}: ${url}`,
-  ampliar: (n, i) => `Ampliar bota de ${n.toLowerCase()} ${i}`,
-  alt: n => `Bota de ${n.toLowerCase()} hecha en el taller`,
+  boton: p => `Quiero ${p.botas}`,
+  pedir: p => `Hola, me interesan unas ${p.botas}. ¿Me pasan precios y modelos?`,
+  modelo: (p, url) => `Hola, me interesa este modelo de ${p.botas}: ${url}`,
+  ampliar: (p, i) => `Ampliar foto ${i} de ${p.botas}`,
+  alt: p => `${p.bota} hecha en el taller`,
+  suela: (n, es, url) => `Hola, me interesa esta suela para mis botas (${n}): ${url}`,
+  pedirModelo: 'Pedir este modelo', pedirSuela: 'Pedir esta suela',
   pausar: 'Pausar música', reproducir: 'Reproducir música',
 };
-PIELES.forEach(p => { p.es = p.nombre; if (EN) Object.assign(p, PIELES_EN[p.id]); });
+PIELES.forEach(p => {
+  const n = p.nombre.toLowerCase();
+  p.botas = p.botas || 'botas de ' + n;
+  p.bota = p.bota || 'Bota de ' + n;
+  if (!EN) return;
+  const en = PIELES_EN[p.id];
+  p.es = p.botas; // para la nota en español
+  p.botas = en.nombre.toLowerCase() + ' boots';
+  p.bota = en.nombre + ' boot';
+  Object.assign(p, en);
+});
 
 function waLink(msg) {
   return CONFIG.whatsapp
@@ -117,16 +136,16 @@ function mostrar(i) {
   panel.setAttribute('aria-labelledby', 'tab-' + p.id);
   let fotos = '';
   for (let n = 1; n <= p.fotos; n++) {
-    fotos += `<button type="button" data-foto="${foto(p, n)}" data-piel="${i}" aria-label="${T.ampliar(p.nombre, n)}">
-      <img src="${foto(p, n)}" alt="${T.alt(p.nombre)}" loading="${n <= 4 ? 'eager' : 'lazy'}" width="720" height="720"></button>`;
+    fotos += `<button type="button" data-foto="${foto(p, n)}" data-piel="${i}" aria-label="${T.ampliar(p, n)}">
+      <img src="${foto(p, n)}" alt="${T.alt(p)}" loading="${n <= 4 ? 'eager' : 'lazy'}" width="720" height="720"></button>`;
   }
   panel.innerHTML = `
     <div class="panel-cab">
       <div><h3>${p.nombre}</h3><p>${p.texto}</p></div>
       <a class="btn" data-wa="${T.pedir(p)}">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>${T.boton(p.nombre)}</a>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>${T.boton(p)}</a>
     </div>
-    <div class="galeria">${fotos}</div>`;
+    <div class="galeria${p.alto ? ' alta' : ''}">${fotos}</div>`;
   conectarEnlaces(panel);
 }
 
@@ -134,15 +153,18 @@ function mostrar(i) {
 const visor = document.getElementById('visor');
 const visorImg = document.getElementById('visorImg');
 const visorPedir = document.getElementById('visorPedir');
+const visorTexto = document.getElementById('visorTexto');
 
-panel.addEventListener('click', e => {
+document.addEventListener('click', e => {
   const b = e.target.closest('[data-foto]');
   if (!b) return;
-  const p = PIELES[b.dataset.piel];
   const url = new URL(b.dataset.foto, location.href).href;
+  const { suela, es } = b.dataset;
+  const p = PIELES[b.dataset.piel];
   visorImg.src = b.dataset.foto;
-  visorImg.alt = T.alt(p.nombre);
-  visorPedir.href = waLink(T.modelo(p, url));
+  visorImg.alt = suela ? b.querySelector('img').alt : T.alt(p);
+  visorTexto.textContent = suela ? T.pedirSuela : T.pedirModelo;
+  visorPedir.href = waLink(suela ? T.suela(suela, es, url) : T.modelo(p, url));
   visor.showModal();
 });
 document.getElementById('visorCerrar').addEventListener('click', () => visor.close());

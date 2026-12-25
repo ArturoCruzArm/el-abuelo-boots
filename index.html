@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos-2.css?v=3">
+<link rel="stylesheet" href="css/estilos-2.css?v=4">
 <noscript><style>.bienvenida { display: none; }</style></noscript>
 </head>
 <body>
@@ -96,6 +96,19 @@
       <div class="familia">
         <figure><img src="img/botas/dama-1.jpg?v=1" alt="Botas de dama con cuello de cocodrilo color hueso" width="720" height="720" loading="lazy"><figcaption>Caballero y dama</figcaption></figure>
         <figure><img src="img/botas/kids-1.jpg?v=1" alt="Botas de niño de pitón natural" width="720" height="720" loading="lazy"><figcaption>El Abuelo Kids, para niños y jóvenes</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="suelas" aria-labelledby="t-suelas">
+    <div class="wrap">
+      <h2 id="t-suelas">Voltéalas: así van por abajo</h2>
+      <p class="intro">Estas son algunas de las suelas que ponemos. Toca la que te guste y pregunta por ella para tu modelo.</p>
+      <div class="suelas-fotos">
+        <button type="button" data-foto="img/botas/suela-1.jpg?v=1" data-suela="roja con sello" data-es="roja con sello"><img src="img/botas/suela-1.jpg?v=1" alt="Suela roja con el sello grabado de El Abuelo Boots" width="720" height="1200" loading="lazy">Roja con nuestro sello</button>
+        <button type="button" data-foto="img/botas/suela-2.jpg?v=1" data-suela="negra con tacos" data-es="negra con tacos"><img src="img/botas/suela-2.jpg?v=1" alt="Suela negra con tacos redondos" width="720" height="1200" loading="lazy">Negra con tacos</button>
+        <button type="button" data-foto="img/botas/suela-3.jpg?v=1" data-suela="negra con rojo" data-es="negra con rojo"><img src="img/botas/suela-3.jpg?v=1" alt="Suela negra con franjas rojas en relieve" width="720" height="1200" loading="lazy">Negra con rojo</button>
+        <button type="button" data-foto="img/botas/suela-4.jpg?v=1" data-suela="negra con grabado" data-es="negra con grabado"><img src="img/botas/suela-4.jpg?v=1" alt="Suela negra con dibujo grabado y tres puntos color cobre" width="720" height="1200" loading="lazy">Negra con grabado</button>
       </div>
     </div>
   </section>
@@ -195,7 +208,7 @@
   <img id="visorImg" alt="">
   <div class="visor-pie">
     <a class="btn" id="visorPedir" data-wa="">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir este modelo
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span id="visorTexto">Pedir este modelo</span>
     </a>
     <button class="btn btn-linea" id="visorCerrar" type="button">Cerrar</button>
   </div>
@@ -215,6 +228,6 @@
   <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><use href="#son-on"/></svg>
 </button>
 
-<script src="js/app-2.js?v=5"></script>
+<script src="js/app-2.js?v=6"></script>
 </body>
 </html>
