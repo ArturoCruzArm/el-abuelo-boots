@@ -1,7 +1,7 @@
 // Datos de contacto: pon aquí el WhatsApp con lada de país, solo números (ej. 5214771234567).
 // Mientras esté vacío, los botones de pedido llevan a su Facebook.
 const CONFIG = {
-  whatsapp: '',
+  whatsapp: '524774171633',
   facebook: 'https://www.facebook.com/profile.php?id=61564477132744',
   tiktok: 'https://www.tiktok.com/@elabueloboots985',
 };
