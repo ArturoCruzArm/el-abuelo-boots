@@ -33,11 +33,11 @@ const PIELES_EN = {
 const PIELES = [
   { id: 'piton', nombre: 'Pitón', fotos: 11,
     texto: 'Escama grande y marcada. La trabajamos en natural, café, negro, miel, rojo y más colores. Siempre en piel original.' },
-  { id: 'cocodrilo', nombre: 'Cocodrilo', fotos: 8,
+  { id: 'cocodrilo', nombre: 'Cocodrilo', fotos: 6,
     texto: 'Panza, cola o apiezado. En hueso, miel, café, negro, verde y blanco.' },
   { id: 'avestruz', nombre: 'Avestruz', fotos: 8,
     texto: 'Con su punteado característico, o pata de avestruz. En hueso, gris, café, negro y amarillo.' },
-  { id: 'pirarucu', nombre: 'Pirarucú', fotos: 6,
+  { id: 'pirarucu', nombre: 'Pirarucú', fotos: 5,
     texto: 'Piel de pescado con escama grande. Café, negro, miel o blanco con negro. Se hace sobre pedido.' },
   { id: 'mantarraya', nombre: 'Mantarraya', fotos: 5,
     texto: 'Piel de perla, muy resistente. Lisa o estilo Versace con el diamante al frente.' },
