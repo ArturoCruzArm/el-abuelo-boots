@@ -110,9 +110,7 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 @media (min-width: 640px) { .galeria { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
 @media (min-width: 960px) { .galeria { grid-template-columns: repeat(4, 1fr); } }
 .galeria button { padding: 0; border: 0; background: var(--cuero); cursor: zoom-in; border-radius: 3px; overflow: hidden; }
-.galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.galeria img { object-position: center 75%; }
-.galeria.alta img { aspect-ratio: 3 / 4; object-position: center; }
+.galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
 .panel .btn { background: var(--pared); border-color: var(--pared); color: var(--piel); }
 .panel .btn:hover { background: var(--pared-osc); border-color: var(--pared-osc); }
 

@@ -41,8 +41,7 @@ const PIELES = [
     texto: 'Piel de pescado con escama grande. Café, negro, miel o blanco con negro. Se hace sobre pedido.' },
   { id: 'mantarraya', nombre: 'Mantarraya', fotos: 5,
     texto: 'Piel de perla, muy resistente. Lisa o estilo Versace con el diamante al frente.' },
-  // alto: sus fotos son verticales, para que se vea el tubo completo
-  { id: 'bordadas', nombre: 'Bordadas', fotos: 6, alto: true, botas: 'botas bordadas', bota: 'Bota bordada',
+  { id: 'bordadas', nombre: 'Bordadas', fotos: 6, botas: 'botas bordadas', bota: 'Bota bordada',
     texto: 'Piel original con flores, figuras o aplicaciones brillantes en el tubo. Dinos qué diseño y qué colores quieres.' },
   { id: 'pelo-de-vaca', nombre: 'Pelo de vaca', fotos: 5,
     texto: 'Ningún par sale igual porque cada piel es distinta. De las más pedidas para dama, caballero y niño.' },
@@ -104,6 +103,8 @@ const tabs = document.getElementById('tabs');
 const panel = document.getElementById('panel');
 
 function foto(piel, n) { return `${RAIZ}img/botas/${piel.id}-${n}.jpg?v=1`; }
+// La misma foto sin recortar, para que se vea la bota entera
+function entera(piel, n) { return `${RAIZ}img/enteras/${piel.id}-${n}.jpg?v=1`; }
 
 PIELES.forEach((p, i) => {
   const b = document.createElement('button');
@@ -136,8 +137,8 @@ function mostrar(i) {
   panel.setAttribute('aria-labelledby', 'tab-' + p.id);
   let fotos = '';
   for (let n = 1; n <= p.fotos; n++) {
-    fotos += `<button type="button" data-foto="${foto(p, n)}" data-piel="${i}" aria-label="${T.ampliar(p, n)}">
-      <img src="${foto(p, n)}" alt="${T.alt(p)}" loading="${n <= 4 ? 'eager' : 'lazy'}" width="720" height="720"></button>`;
+    fotos += `<button type="button" data-foto="${entera(p, n)}" data-piel="${i}" aria-label="${T.ampliar(p, n)}">
+      <img src="${entera(p, n)}" alt="${T.alt(p)}" loading="${n <= 4 ? 'eager' : 'lazy'}" width="720" height="960"></button>`;
   }
   panel.innerHTML = `
     <div class="panel-cab">
@@ -145,7 +146,7 @@ function mostrar(i) {
       <a class="btn" data-wa="${T.pedir(p)}">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>${T.boton(p)}</a>
     </div>
-    <div class="galeria${p.alto ? ' alta' : ''}">${fotos}</div>`;
+    <div class="galeria">${fotos}</div>`;
   conectarEnlaces(panel);
 }
 

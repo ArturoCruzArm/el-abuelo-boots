@@ -2,11 +2,11 @@ const EN = document.documentElement.lang === 'en';
 const RAIZ = EN ? '../../' : '../';
 const WHATSAPP = '524774171633'; // el mismo de js/app-2.js
 const T = EN ? {
-  todas: 'All', agregar: 'Add', quitar: 'Added', otra: 'See another photo',
+  todas: 'All', agregar: 'Add', quitar: 'Added', otra: 'See another photo', ampliar: 'Enlarge',
   cuenta: n => n === 1 ? '1 item chosen' : `${n} items chosen`,
   hola: 'Hi, I\'m interested in these from the catalog:', nota: '(Catálogo en inglés)', cierre: 'Can you send me prices?',
 } : {
-  todas: 'Todas', agregar: 'Agregar', quitar: 'Agregada', otra: 'Ver otra foto',
+  todas: 'Todas', agregar: 'Agregar', quitar: 'Agregada', otra: 'Ver otra foto', ampliar: 'Ampliar',
   cuenta: n => n === 1 ? '1 elegida' : `${n} elegidas`,
   hola: 'Hola, me interesan estos modelos del catálogo:', nota: '', cierre: '¿Me pasan precios?',
 };
@@ -21,14 +21,14 @@ try { elegidas = new Set(JSON.parse(localStorage.getItem('abuelo-catalogo') || '
 const lista = document.getElementById('lista');
 const filtros = document.getElementById('filtros');
 const barra = document.getElementById('seleccion');
-const src = f => `${RAIZ}img/botas/${f}.jpg?v=1`;
+const src = f => `${RAIZ}img/enteras/${f}.jpg?v=1`;
 
 lista.innerHTML = CATALOGO.map((g, i) => `
-  <section class="grupo${g.alto || g.suelas ? ' alta' : ''}" data-grupo="${i}" aria-labelledby="g${i}">
+  <section class="grupo" data-grupo="${i}" aria-labelledby="g${i}">
     <h2 id="g${i}">${g[L]}</h2>
     <ul class="modelos">${g.modelos.map(m => `
       <li class="modelo" data-clave="${m.clave}">
-        <div class="foto${m.corte ? ' corte-' + m.corte : ''}"><img src="${src(m.fotos[0])}" alt="${g[L]}: ${m[L]}" loading="lazy" width="720" height="960">
+        <div class="foto"><button type="button" class="ampliar" aria-label="${T.ampliar} ${m.clave}"><img src="${src(m.fotos[0])}" alt="${g[L]}: ${m[L]}" loading="lazy" width="720" height="960"></button>
           ${m.fotos.length > 1 ? `<button type="button" class="otra">${T.otra}</button>` : ''}</div>
         <p class="clave">${m.clave}</p>
         <p class="nombre">${m[L]}</p>
@@ -73,10 +73,20 @@ lista.addEventListener('click', e => {
     const i = (Number(img.dataset.i || 0) + 1) % m.fotos.length;
     img.dataset.i = i;
     img.src = src(m.fotos[i]);
+  } else if (e.target.closest('.ampliar')) {
+    const img = li.querySelector('img');
+    visorImg.src = img.src;
+    visorImg.alt = img.alt;
+    document.getElementById('visorTexto').textContent = `${m.clave} ${m[L]}`;
+    visor.showModal();
   } else if (e.target.closest('.elegir')) {
     elegidas.has(m.clave) ? elegidas.delete(m.clave) : elegidas.add(m.clave);
     pintar();
   }
 });
+const visor = document.getElementById('visor');
+const visorImg = document.getElementById('visorImg');
+document.getElementById('visorCerrar').addEventListener('click', () => visor.close());
+visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
 document.getElementById('borrar').addEventListener('click', () => { elegidas.clear(); pintar(); });
 pintar();
