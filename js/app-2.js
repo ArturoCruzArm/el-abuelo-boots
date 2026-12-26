@@ -23,7 +23,7 @@ const PIELES_EN = {
   mantarraya: { nombre: 'Stingray',
     texto: 'Pearled and very tough. Smooth, or Versace style with the diamond on the front.' },
   bordadas: { nombre: 'Embroidered', botas: 'embroidered boots', bota: 'Embroidered boot',
-    texto: 'The shaft carries flowers, stitched designs or sparkling details. Tell us the design and colors you want.' },
+    texto: 'Exotic leather with flowers, stitched designs or sparkling details on the shaft. Tell us the design and colors you want.' },
   'pelo-de-vaca': { nombre: 'Hair-on cowhide',
     texto: 'No two pairs look the same because every hide is different. A favorite for women, men and kids.' },
   clasicas: { nombre: 'Crazy horse and woven',
@@ -43,7 +43,7 @@ const PIELES = [
     texto: 'Piel de perla, muy resistente. Lisa o estilo Versace con el diamante al frente.' },
   // alto: sus fotos son verticales, para que se vea el tubo completo
   { id: 'bordadas', nombre: 'Bordadas', fotos: 6, alto: true, botas: 'botas bordadas', bota: 'Bota bordada',
-    texto: 'El tubo lleva flores, figuras o aplicaciones brillantes. Dinos qué diseño y qué colores quieres.' },
+    texto: 'Piel exótica con flores, figuras o aplicaciones brillantes en el tubo. Dinos qué diseño y qué colores quieres.' },
   { id: 'pelo-de-vaca', nombre: 'Pelo de vaca', fotos: 5,
     texto: 'Ningún par sale igual porque cada piel es distinta. De las más pedidas para dama, caballero y niño.' },
   { id: 'clasicas', nombre: 'Crazy y petatillo', fotos: 10,
