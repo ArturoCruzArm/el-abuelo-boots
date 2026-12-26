@@ -13,7 +13,7 @@ const RAIZ = EN ? '../' : '';
 // En inglés, los mensajes llevan una nota en español para quien contesta en el taller
 const PIELES_EN = {
   piton: { nombre: 'Python',
-    texto: 'Large, bold scales. We make it in natural, brown, black, honey, red and more colors, in genuine exotic or embossed leather.' },
+    texto: 'Large, bold scales. We make it in natural, brown, black, honey, red and more colors. Always genuine skin.' },
   cocodrilo: { nombre: 'Crocodile',
     texto: 'Belly, tail or pieced. In bone, honey, brown, black, green and white.' },
   avestruz: { nombre: 'Ostrich',
@@ -23,7 +23,7 @@ const PIELES_EN = {
   mantarraya: { nombre: 'Stingray',
     texto: 'Pearled and very tough. Smooth, or Versace style with the diamond on the front.' },
   bordadas: { nombre: 'Embroidered', botas: 'embroidered boots', bota: 'Embroidered boot',
-    texto: 'Exotic leather with flowers, stitched designs or sparkling details on the shaft. Tell us the design and colors you want.' },
+    texto: 'Genuine leather with flowers, stitched designs or sparkling details on the shaft. Tell us the design and colors you want.' },
   'pelo-de-vaca': { nombre: 'Hair-on cowhide',
     texto: 'No two pairs look the same because every hide is different. A favorite for women, men and kids.' },
   clasicas: { nombre: 'Crazy horse and woven',
@@ -32,7 +32,7 @@ const PIELES_EN = {
 
 const PIELES = [
   { id: 'piton', nombre: 'Pitón', fotos: 11,
-    texto: 'Escama grande y marcada. La trabajamos en natural, café, negro, miel, rojo y más colores, en exótico original o grabado.' },
+    texto: 'Escama grande y marcada. La trabajamos en natural, café, negro, miel, rojo y más colores. Siempre en piel original.' },
   { id: 'cocodrilo', nombre: 'Cocodrilo', fotos: 8,
     texto: 'Panza, cola o apiezado. En hueso, miel, café, negro, verde y blanco.' },
   { id: 'avestruz', nombre: 'Avestruz', fotos: 8,
@@ -43,7 +43,7 @@ const PIELES = [
     texto: 'Piel de perla, muy resistente. Lisa o estilo Versace con el diamante al frente.' },
   // alto: sus fotos son verticales, para que se vea el tubo completo
   { id: 'bordadas', nombre: 'Bordadas', fotos: 6, alto: true, botas: 'botas bordadas', bota: 'Bota bordada',
-    texto: 'Piel exótica con flores, figuras o aplicaciones brillantes en el tubo. Dinos qué diseño y qué colores quieres.' },
+    texto: 'Piel original con flores, figuras o aplicaciones brillantes en el tubo. Dinos qué diseño y qué colores quieres.' },
   { id: 'pelo-de-vaca', nombre: 'Pelo de vaca', fotos: 5,
     texto: 'Ningún par sale igual porque cada piel es distinta. De las más pedidas para dama, caballero y niño.' },
   { id: 'clasicas', nombre: 'Crazy y petatillo', fotos: 10,
